@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bean &amp; Brew — القائمة الرقمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" dir="ltr">Bean &amp; Brew</a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#menu">القائمة</a>
+        <a href="#favorites">المفضلة</a>
+        <a href="#order">إتمام الطلب</a>
+        <a href="#story">قصتنا</a>
+      </nav>
+
+      <button type="button" id="openCartBtn" class="btn btn-primary btn-sm">
+        <span>السلة</span>
+        <span id="headerCartCount" class="tabular"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="container hero">
+      <div class="hero-text">
+        <p class="eyebrow">قهوة مختصة · تحميص يومي · القاهرة</p>
+        <h1>قهوة محمصة بعناية، تُحضَّر لك لحظة بلحظة</h1>
+        <p class="hero-desc">
+          استكشف قائمة Bean &amp; Brew الرقمية، خصّص مشروبك كما تحبه، واحفظ طلبك المفضل
+          لتعيد طلبه في ثوانٍ مع خيار الدفع الإلكتروني أو عند الاستلام.
+        </p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">تصفح القائمة</a>
+          <button type="button" id="heroFavoriteBtn" class="btn btn-outline">
+            طلبك المفضل
+          </button>
+        </div>
+        <div class="hero-meta">
+          <span>مفتوح يومياً 8 صباحاً – 12 منتصف الليل</span>
+          <span aria-hidden="true">·</span>
+          <span>توصيل مجاني فوق 350 ج.م</span>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img
+          src="images/hero.jpg"
+          alt="تحضير قهوة طازجة داخل كافيه Bean & Brew"
+          onerror="handleImageError(this, 'Bean & Brew')"
+        />
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="container section">
+      <div class="section-head">
+        <div>
+          <h2>قائمة المشروبات والأصناف</h2>
+          <p class="muted">اضغط على أي صنف لتخصيص الحجم، نوع الحليب، والسكر قبل إضافته للسلة.</p>
+        </div>
+        <p id="menuCount" class="muted small tabular">12 صنف معروض</p>
+      </div>
+
+      <div class="toolbar">
+        <div id="categoryTabs" class="tabs" role="tablist" aria-label="تصنيفات القائمة"></div>
+
+        <div class="toolbar-right">
+          <div class="search-wrap">
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="ابحث عن مشروب أو نكهة..."
+              aria-label="البحث في القائمة"
+            />
+          </div>
+          <button type="button" id="favFilterBtn" class="btn btn-outline btn-sm">
+            ♡ المفضلة
+          </button>
+        </div>
+      </div>
+
+      <div id="menuContainer"></div>
+    </section>
+
+    <!-- Favorites -->
+    <section id="favorites" class="container section">
+      <div class="section-head">
+        <div>
+          <h2>طلباتك المفضلة</h2>
+          <p class="muted">احفظ توليفتك المعتادة وأعد طلبها بضغطة واحدة في كل زيارة.</p>
+        </div>
+        <button type="button" id="saveCurrentCartBtn" class="btn btn-outline btn-sm">
+          حفظ السلة الحالية كمفضلة
+        </button>
+      </div>
+
+      <div class="favorites-grid">
+        <div>
+          <h3 class="subhead">الطلبات الكاملة المحفوظة <span id="savedOrdersCount" class="muted small tabular"></span></h3>
+          <div id="savedOrdersContainer"></div>
+        </div>
+
+        <div>
+          <h3 class="subhead">الأصناف المفضلة</h3>
+          <div id="favoriteDrinksContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Order & Payment Section -->
+    <section id="order" class="container section">
+      <div class="order-banner">
+        <div class="order-banner-info">
+          <p class="accent-label">إتمام الطلب السريع</p>
+          <h2>جاهز لتأكيد طلبك من Bean &amp; Brew؟</h2>
+          <p id="orderBannerSummary" class="muted">
+            اختر مشروباتك المفضلة من القائمة بالأعلى ثم عد إلى هنا لإتمام الدفع الإلكتروني أو
+            الدفع عند الاستلام مع إمكانية حفظ طلبك المفضل.
+          </p>
+        </div>
+
+        <div class="order-banner-actions">
+          <div class="two-col">
+            <button type="button" id="bottomElectronicBtn" class="btn btn-primary">
+              الدفع الإلكتروني
+            </button>
+            <button type="button" id="bottomCodBtn" class="btn btn-outline-dark">
+              الدفع عند الاستلام
+            </button>
+          </div>
+          <button type="button" id="bottomSaveFavBtn" class="btn btn-outline">
+            حفظ الطلب المفضل
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section id="story" class="container section">
+      <div class="story-grid">
+        <div class="story-item">
+          <p class="muted small">01</p>
+          <h3>حبوب منتقاة وتُحمص طازجة</h3>
+          <p class="muted">
+            نختار حبوباً أحادية المصدر من إثيوبيا وكولومبيا ونحمصها على دفعات صغيرة للحفاظ على
+            النكهة العطرية الطبيعية في كل كوب.
+          </p>
+        </div>
+        <div class="story-item">
+          <p class="muted small">02</p>
+          <h3>تخصيص كامل على ذوقك</h3>
+          <p class="muted">
+            اختر نوع الحليب، درجة التحلية، الحجم، أو شوت إسبريسو إضافي — واحفظ توليفتك المفضلة
+            لتطلبها بنفس المذاق كل يوم.
+          </p>
+        </div>
+        <div class="story-item">
+          <p class="muted small">03</p>
+          <h3>دفع مرن وتوصيل سريع</h3>
+          <p class="muted">
+            أكمل طلبك بالبطاقة البنكية أو InstaPay أو المحفظة الإلكترونية، أو اختر الدفع نقداً
+            عند الاستلام أو من الفرع.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="brand" dir="ltr">Bean &amp; Brew</span>
+        <p class="muted small">الزمالك، القاهرة · يومياً 8 صباحاً – 12 منتصف الليل</p>
+      </div>
+      <div class="footer-links">
+        <a href="#menu">القائمة</a>
+        <a href="#favorites">المفضلة</a>
+        <a href="#order">الدفع والطلب</a>
+        <span class="muted small">© 2026 Bean &amp; Brew</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Customizer Modal -->
+  <div id="customizerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-image-wrap">
+        <img id="custImg" src="" alt="" onerror="handleImageError(this, this.alt)" />
+        <div class="modal-image-actions">
+          <button type="button" id="custFavBtn" class="icon-circle" aria-label="المفضلة">♡</button>
+          <button type="button" id="custCloseBtn" class="icon-circle" aria-label="إغلاق">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <p id="custMeta" class="muted small"></p>
+        <div class="row-between">
+          <h2 id="custTitle"></h2>
+          <span id="custBasePrice" class="price tabular"></span>
+        </div>
+        <p id="custDesc" class="muted"></p>
+        <p id="custNotes" class="accent-label small"></p>
+
+        <div id="custOptionsContainer" class="cust-options"></div>
+
+        <div class="field">
+          <label for="custNote">ملاحظة خاصة (اختياري)</label>
+          <textarea id="custNote" rows="2" placeholder="مثال: ثلج أقل، حرارة دافئة..."></textarea>
+        </div>
+
+        <button type="button" id="custSaveBlendBtn" class="btn btn-outline full">
+          حفظ هذه التوليفة كطلب مفضل
+        </button>
+      </div>
+
+      <div class="modal-footer">
+        <div class="stepper">
+          <button type="button" id="custQtyMinus" aria-label="تقليل">−</button>
+          <span id="custQtyValue" class="tabular">1</span>
+          <button type="button" id="custQtyPlus" aria-label="زيادة">+</button>
+        </div>
+        <button type="button" id="custAddBtn" class="btn btn-primary flex-1 row-between">
+          <span>أضف إلى السلة</span>
+          <span id="custTotalBtnPrice" class="tabular"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save / Rename Favorite Modal -->
+  <div id="saveFavModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <form id="saveFavForm" class="modal-box modal-sm">
+      <div class="row-between">
+        <div>
+          <h2 id="saveFavHeading">حفظ الطلب المفضل</h2>
+          <p class="muted small">سمّ هذه التوليفة لتعيد طلبها بضغطة واحدة في أي وقت.</p>
+        </div>
+        <button type="button" id="saveFavCloseBtn" class="icon-circle-plain" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div id="saveFavPreview" class="preview-list"></div>
+
+      <div class="field">
+        <label for="saveFavTitleInput">اسم الطلب المفضل</label>
+        <input id="saveFavTitleInput" type="text" placeholder="مثال: قهوتي الصباحية" />
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-name="قهوة الصباح">قهوة الصباح</button>
+          <button type="button" class="preset-btn" data-name="طلب المكتب">طلب المكتب</button>
+          <button type="button" class="preset-btn" data-name="سهرة هادئة">سهرة هادئة</button>
+        </div>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="saveFavDefaultChk" />
+        <span>اجعله طلبي المعتاد (لإعادة الطلب السريع من أعلى الصفحة)</span>
+      </label>
+
+      <div class="two-col">
+        <button type="submit" class="btn btn-primary">حفظ في المفضلة</button>
+        <button type="button" id="saveFavCancelBtn" class="btn btn-outline">إلغاء</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Cart & Checkout Drawer -->
+  <div id="cartDrawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div class="row-gap">
+          <button type="button" id="drawerBackBtn" class="icon-circle-plain hidden" aria-label="رجوع">→</button>
+          <h2 id="drawerTitle">سلة طلباتك</h2>
+        </div>
+        <button type="button" id="drawerCloseBtn" class="icon-circle-plain" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div id="drawerBody" class="drawer-body"></div>
+      <div id="drawerFooter" class="drawer-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
